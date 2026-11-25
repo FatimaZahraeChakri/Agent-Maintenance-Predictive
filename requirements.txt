@@ -12,6 +12,9 @@ scikit-learn==1.9.1
 ipykernel==7.4.0
 ucimlrepo==0.0.7
 
+# --- Phase 3 : Prétraitement et Tests ---
+pytest==9.2.0
+
 # --- Les dépendances des phases suivantes (XGBoost, LangGraph, FastAPI, etc.) ---
 # --- seront ajoutées progressivement au fur et à mesure de leur validation. ---
 
