@@ -15,6 +15,9 @@ ucimlrepo==0.0.7
 # --- Phase 3 : Prétraitement et Tests ---
 pytest==9.2.0
 
+# --- Phase 4 : Modèles de Machine Learning ---
+xgboost==3.4.1
+
 # --- Les dépendances des phases suivantes (XGBoost, LangGraph, FastAPI, etc.) ---
 # --- seront ajoutées progressivement au fur et à mesure de leur validation. ---
 
