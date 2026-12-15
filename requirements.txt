@@ -18,6 +18,26 @@ pytest==9.2.0
 # --- Phase 4 : Modèles de Machine Learning ---
 xgboost==3.4.1
 
+<<<<<<< HEAD
+=======
+# --- Phase 5 : Agent IA (LangGraph & LLM Gemini) ---
+langgraph==1.2.25
+langchain-core==1.9.2
+langchain-google-genai==4.5.4
+python-dotenv==1.2.4
+
+# --- Phase 6 : Backend FastAPI & Base de données PostgreSQL ---
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.9
+
+# --- Phase 7 : Dashboard Streamlit & Graphiques ---
+streamlit==1.68.0
+plotly==7.2.0
+requests==2.34.2
+
+>>>>>>> 77ca979 (feat: add ML pipeline, LangGraph agent, dashboard and batch simulation)
 # --- Les dépendances des phases suivantes (XGBoost, LangGraph, FastAPI, etc.) ---
 # --- seront ajoutées progressivement au fur et à mesure de leur validation. ---
 

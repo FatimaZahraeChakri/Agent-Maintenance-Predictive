@@ -29,6 +29,8 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+data/*.db
+data/*.sqlite*
 models/*
 !models/.gitkeep
 
