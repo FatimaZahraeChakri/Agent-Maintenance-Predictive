@@ -19,10 +19,10 @@ import streamlit as st
 
 from src.dashboard.api_client import MaintenanceAPIClient
 
-PRIMARY_BLUE = "#1F8CEB"
-PRIMARY_DARK = "#0F2942"
-GREEN_OK = "#16A34A"
-AMBER_WARN = "#D97706"
+PRIMARY_BLUE = "#C6923A"
+PRIMARY_DARK = "#162A22"
+GREEN_OK = "#26734D"
+AMBER_WARN = "#C6923A"
 RED_CRIT = "#DC2626"
 
 SEVERITY_COLORS: Dict[str, str] = {
@@ -63,8 +63,8 @@ PRESET_SCENARIOS: Dict[str, Dict[str, Any]] = {
 
 SVG_LOGO = """
 <svg width="44" height="44" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="28" height="28" rx="6" fill="#0F2942"/>
-  <path d="M7 19L11.5 9L15 15.5L18 11.5L21 19" stroke="#2D9CDB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="28" height="28" rx="6" fill="#162A22"/>
+  <path d="M7 19L11.5 9L15 15.5L18 11.5L21 19" stroke="#C6923A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 """
 
@@ -97,7 +97,7 @@ APP_CSS = """
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
 
-    [data-testid="stSidebar"] {
+    section[data-testid="stSidebar"] {
         position: fixed !important;
         top: 0 !important;
         left: 0 !important;
@@ -107,8 +107,9 @@ APP_CSS = """
         height: 100vh !important;
         overflow-y: auto !important;
         z-index: 1000 !important;
-        background: linear-gradient(180deg, #12334F 0%, #0B2237 100%) !important;
-        border-right: 1px solid #1B3D59 !important;
+        background: #162A22 !important;
+        color: #F4F1EA;
+        border-right: 1px solid #294638 !important;
     }
     [data-testid="stSidebar"] > div:first-child {
         width: 216px !important;
@@ -118,10 +119,13 @@ APP_CSS = """
         display: flex !important;
         flex-direction: column !important;
         min-height: 100vh !important;
-        padding-top: 0 !important;
+        background: transparent !important;
     }
     [data-testid="stSidebarHeader"] { display: none !important; }
-    [data-testid="stSidebarContent"] { padding: 0.15rem 0.55rem 0.7rem !important; }
+    [data-testid="stSidebarContent"] {
+        padding: 1.2rem 0.55rem 0.7rem !important;
+        background: transparent !important;
+    }
     [data-testid="stSidebarContent"] > div[data-testid="stVerticalBlock"] {
         display: flex !important;
         flex: 1 1 auto !important;
@@ -141,8 +145,8 @@ APP_CSS = """
         font-family: 'Roboto', Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
     }
     .stApp {
-        background-color: #F5F6F8;
-        color: #0F2942;
+        background-color: #F4F1EA;
+        color: #13231C;
     }
     .block-container {
         padding: 1.1rem 1.5rem 2.5rem;
@@ -151,11 +155,11 @@ APP_CSS = """
 
     /* Barre supérieure type hub industriel */
     div[data-testid="stVerticalBlockBorderWrapper"]:has(.topbar-brand) {
-        background: linear-gradient(110deg, #FFFFFF 0%, #F8FAFC 100%);
-        border: 1px solid #D8E1EA;
+        background: linear-gradient(110deg, #FFFFFF 0%, #F7F5EF 100%);
+        border: 1px solid #DEDCCF;
         border-radius: 15px;
         padding: 0.35rem 0.65rem;
-        box-shadow: 0 5px 18px rgba(15, 41, 66, 0.08);
+        box-shadow: 0 5px 18px rgba(22, 42, 34, 0.08);
     }
     .topbar-brand {
         display: flex;
@@ -165,14 +169,14 @@ APP_CSS = """
     .topbar-title {
         font-size: 1.65rem;
         font-weight: 700;
-        color: #0F2942;
+        color: #13231C;
         margin: 0;
         line-height: 1.2;
         letter-spacing: -0.025em;
     }
     .topbar-sub {
         font-size: 0.88rem;
-        color: #64748B;
+        color: #52645A;
         margin: 0.18rem 0 0;
         letter-spacing: 0.01em;
     }
@@ -187,10 +191,10 @@ APP_CSS = """
         gap: 0.45rem;
         padding: 0.6rem 1rem;
         border-radius: 999px;
-        border: 1px solid #E2E8F0;
-        background-color: #F8FAFC;
+        border: 1px solid #E2DFD3;
+        background-color: #F7F5EF;
         font-size: 0.84rem;
-        color: #334155;
+        color: #33493C;
         font-weight: 500;
         white-space: nowrap;
     }
@@ -198,7 +202,7 @@ APP_CSS = """
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background-color: #16A34A;
+        background-color: #26734D;
         display: inline-block;
     }
     .dot-err {
@@ -217,25 +221,25 @@ APP_CSS = """
         background-color: #FFFFFF;
         padding: 0.32rem;
         border-radius: 8px;
-        border: 1px solid #E2E8F0;
+        border: 1px solid #E2DFD3;
         margin-top: 0.3rem;
         margin-bottom: 1.2rem;
-        box-shadow: 0 1px 3px rgba(15, 41, 66, 0.04);
+        box-shadow: 0 1px 3px rgba(22, 42, 34, 0.04);
     }
     [data-baseweb="tab"] {
         font-size: 0.78rem;
         font-weight: 500;
-        color: #475569;
+        color: #3D5045;
         padding: 0.45rem 1.15rem;
         border-radius: 6px !important;
         background-color: transparent !important;
         border: none !important;
     }
     [data-baseweb="tab"]:hover {
-        color: #0F2942;
+        color: #13231C;
     }
     [data-baseweb="tab"][aria-selected="true"] {
-        background-color: #2D9CDB !important;
+        background-color: #C6923A !important;
         color: #FFFFFF !important;
         font-weight: 600;
     }
@@ -246,24 +250,28 @@ APP_CSS = """
     /* Cartes KPI et conteneurs */
     [data-testid="stMetric"] {
         background-color: #FFFFFF;
-        border: 1px solid #E5E7EB;
+        border: 1px solid #E2DFD3;
+        border-top: 3px solid #162A22;
         border-radius: 12px;
         padding: 0.9rem 1.1rem;
-        box-shadow: 0 2px 6px rgba(15, 41, 66, 0.03);
+        box-shadow: 0 2px 6px rgba(22, 42, 34, 0.03);
+    }
+    .st-key-overview-kpis [data-testid="stColumn"]:nth-child(even) [data-testid="stMetric"] {
+        border-top-color: #C6923A;
     }
     .st-key-overview-kpis [data-testid="stTooltipIcon"],
     .st-key-overview-kpis [data-testid="stMetric"] svg {
         display: none !important;
     }
     [data-testid="stMetricLabel"] {
-        color: #64748B;
+        color: #52645A;
         font-size: 0.68rem;
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.03em;
     }
     [data-testid="stMetricValue"] {
-        color: #0F2942;
+        color: #13231C;
         font-size: 1.35rem;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
@@ -271,24 +279,24 @@ APP_CSS = """
     [data-testid="stForm"],
     [data-testid="stVerticalBlockBorderWrapper"] {
         background-color: #FFFFFF;
-        border: 1px solid #E5E7EB;
+        border: 1px solid #E2DFD3;
         border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(15, 41, 66, 0.04);
+        box-shadow: 0 2px 8px rgba(22, 42, 34, 0.04);
     }
 
     /* Cartes capteurs verticales (style gauche de la capture) */
     .sensor-card {
         background-color: #FFFFFF;
-        border: 1px solid #E5E7EB;
+        border: 1px solid #E2DFD3;
         border-radius: 9px;
         padding: 0.95rem 0.75rem;
         margin-bottom: 0.75rem;
         text-align: center;
-        box-shadow: 0 2px 6px rgba(15, 41, 66, 0.03);
+        box-shadow: 0 2px 6px rgba(22, 42, 34, 0.03);
     }
     .sensor-card-warn {
         background-color: #FFFDF7;
-        border: 1.5px solid #F59E0B;
+        border: 1.5px solid #C6923A;
     }
     .sensor-card-crit {
         background-color: #FEF2F2;
@@ -298,10 +306,10 @@ APP_CSS = """
         font-size: 0.72rem;
         font-weight: 600;
         margin-bottom: 0.45rem;
-        color: #475569;
+        color: #3D5045;
     }
     .sensor-badge-warn {
-        color: #B45309;
+        color: #856404;
     }
     .sensor-badge-crit {
         color: #B91C1C;
@@ -312,28 +320,28 @@ APP_CSS = """
     .sensor-val {
         font-size: 1.16rem;
         font-weight: 700;
-        color: #0F2942;
+        color: #13231C;
         line-height: 1.2;
         font-variant-numeric: tabular-nums;
     }
     .sensor-label {
         font-size: 0.7rem;
-        color: #64748B;
+        color: #52645A;
         margin-top: 0.15rem;
     }
 
     /* Carte Predictive Maintenance Insight */
     .insight-card {
         background-color: #FFFFFF;
-        border: 1px solid #E5E7EB;
+        border: 1px solid #E2DFD3;
         border-radius: 9px;
         padding: 1.1rem 1.25rem;
-        box-shadow: 0 2px 8px rgba(15, 41, 66, 0.04);
+        box-shadow: 0 2px 8px rgba(22, 42, 34, 0.04);
     }
     .insight-title {
         font-size: 0.88rem;
         font-weight: 600;
-        color: #0F2942;
+        color: #13231C;
         margin: 0 0 0.75rem 0;
     }
     .insight-grid {
@@ -344,19 +352,19 @@ APP_CSS = """
     }
     .insight-meta-label {
         font-size: 0.74rem;
-        color: #64748B;
+        color: #52645A;
         margin-bottom: 0.1rem;
     }
     .insight-meta-val {
         font-size: 0.9rem;
         font-weight: 600;
-        color: #0F2942;
+        color: #13231C;
     }
     .insight-warn-box {
-        border-top: 1px solid #F1F5F9;
+        border-top: 1px solid #ECE9DF;
         padding-top: 0.75rem;
         font-size: 0.84rem;
-        color: #334155;
+        color: #33493C;
         line-height: 1.45;
     }
     .diagnostic-factors {
@@ -366,21 +374,21 @@ APP_CSS = """
         margin: 0.2rem 0 0.75rem;
     }
     .factor-chip {
-        background: #F8FAFC;
-        border: 1px solid #E7EDF3;
+        background: #F7F5EF;
+        border: 1px solid #E2DFD3;
         border-radius: 7px;
         padding: 0.45rem 0.55rem;
         min-width: 0;
     }
     .factor-label {
         display: block;
-        color: #64748B;
+        color: #52645A;
         font-size: 0.68rem;
         line-height: 1.25;
     }
     .factor-value {
         display: block;
-        color: #0F2942;
+        color: #13231C;
         font-size: 0.79rem;
         font-weight: 600;
         margin-top: 0.12rem;
@@ -388,41 +396,41 @@ APP_CSS = """
     }
     .factor-modes {
         grid-column: 1 / -1;
-        color: #475569;
+        color: #3D5045;
         font-size: 0.74rem;
         line-height: 1.4;
         padding: 0.1rem 0.15rem;
     }
     .failure-analysis {
         background: #FFFFFF;
-        border: 1px solid #E5EAF0;
+        border: 1px solid #E2DFD3;
         border-radius: 9px;
         margin: 0.35rem 0 0.75rem;
         padding: 0.8rem;
     }
     .failure-analysis-title {
-        color: #0F2942;
+        color: #13231C;
         font-size: 0.82rem;
         font-weight: 700;
         margin-bottom: 0.55rem;
     }
     .failure-alert {
-        border-left: 3px solid #16A34A;
+        border-left: 3px solid #26734D;
         border-radius: 6px;
         display: flex;
         flex-direction: column;
         gap: 0.12rem;
         margin-bottom: 0.55rem;
         padding: 0.48rem 0.6rem;
-        background: #F0FDF4;
-        color: #166534;
+        background: #D4EDDA;
+        color: #155724;
         font-size: 0.7rem;
         line-height: 1.4;
     }
     .failure-alert.warn {
-        border-left-color: #D97706;
-        background: #FFFBEB;
-        color: #92400E;
+        border-left-color: #C6923A;
+        background: #FFF3CD;
+        color: #856404;
     }
     .failure-alert.critical {
         border-left-color: #DC2626;
@@ -430,7 +438,7 @@ APP_CSS = """
         color: #991B1B;
     }
     .failure-alert span {
-        color: #475569;
+        color: #3D5045;
         font-size: 0.68rem;
     }
     .failure-mode-list {
@@ -441,7 +449,7 @@ APP_CSS = """
     .failure-mode-row {
         align-items: flex-start;
         background: #FFFFFF;
-        border: 1px solid #EDF1F5;
+        border: 1px solid #ECE9DF;
         border-radius: 6px;
         display: flex;
         gap: 0.45rem;
@@ -449,9 +457,9 @@ APP_CSS = """
     }
     .failure-mode-code {
         align-items: center;
-        background: #EFF6FF;
+        background: #E5EEE2;
         border-radius: 5px;
-        color: #1D4ED8;
+        color: #155724;
         display: inline-flex;
         flex: 0 0 2.3rem;
         font-size: 0.64rem;
@@ -467,12 +475,12 @@ APP_CSS = """
         min-width: 0;
     }
     .failure-mode-copy strong {
-        color: #1E293B;
+        color: #24392C;
         font-size: 0.68rem;
         line-height: 1.35;
     }
     .failure-mode-copy span {
-        color: #64748B;
+        color: #52645A;
         font-size: 0.65rem;
         line-height: 1.4;
     }
@@ -483,22 +491,22 @@ APP_CSS = """
         font-weight: 700;
         padding: 0.15rem 0.35rem;
     }
-    .failure-mode-status.normal { background: #DCFCE7; color: #166534; }
-    .failure-mode-status.warn { background: #FEF3C7; color: #92400E; }
+    .failure-mode-status.normal { background: #D4EDDA; color: #155724; }
+    .failure-mode-status.warn { background: #FFF3CD; color: #856404; }
     .failure-mode-status.critical { background: #FEE2E2; color: #991B1B; }
     .failure-analysis-empty {
-        color: #64748B;
+        color: #52645A;
         font-size: 0.68rem;
         line-height: 1.4;
         padding: 0.35rem 0.1rem;
     }
     .failure-factor-list {
-        border-top: 1px solid #EEF2F6;
+        border-top: 1px solid #ECE9DF;
         margin-top: 0.55rem;
         padding-top: 0.45rem;
     }
     .failure-factor-heading {
-        color: #64748B;
+        color: #52645A;
         font-size: 0.63rem;
         font-weight: 700;
         margin-bottom: 0.22rem;
@@ -507,8 +515,8 @@ APP_CSS = """
     }
     .failure-factor-row {
         align-items: center;
-        border-bottom: 1px solid #F1F5F9;
-        color: #475569;
+        border-bottom: 1px solid #ECE9DF;
+        color: #3D5045;
         display: grid;
         font-size: 0.65rem;
         gap: 0.35rem;
@@ -516,30 +524,30 @@ APP_CSS = """
         min-height: 1.55rem;
     }
     .failure-factor-row:last-child { border-bottom: 0; }
-    .failure-factor-row strong { color: #0F2942; font-size: 0.66rem; font-weight: 600; }
+    .failure-factor-row strong { color: #13231C; font-size: 0.66rem; font-weight: 600; }
     .failure-factor-row i {
-        background: #16A34A;
+        background: #26734D;
         border-radius: 50%;
         height: 7px;
         width: 7px;
     }
-    .failure-factor-row i.warn { background: #D97706; }
+    .failure-factor-row i.warn { background: #C6923A; }
     .failure-factor-row i.critical { background: #DC2626; }
 
     /* Carte AI Assistant (style fenêtre droite de la capture) */
     .assistant-shell {
         background-color: #FFFFFF;
-        border: 1px solid #E2E8F0;
+        border: 1px solid #E2DFD3;
         border-radius: 9px;
         overflow: hidden;
-        box-shadow: 0 2px 10px rgba(15, 41, 66, 0.05);
+        box-shadow: 0 2px 10px rgba(22, 42, 34, 0.05);
         margin-bottom: 0.8rem;
     }
     .assistant-head {
         background-color: #FFFFFF;
-        color: #0F2942;
+        color: #13231C;
         padding: 0.65rem 1rem;
-        border-bottom: 3px solid #1F6FEB;
+        border-bottom: 3px solid #C6923A;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -555,8 +563,8 @@ APP_CSS = """
         width: 24px;
         height: 24px;
         border-radius: 50%;
-        background-color: #1F6FEB;
-        color: #FFFFFF;
+        background-color: #C6923A;
+        color: #13231C;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -565,11 +573,11 @@ APP_CSS = """
     }
     .assistant-source {
         font-size: 0.73rem;
-        color: #64748B;
+        color: #52645A;
     }
     .assistant-body {
         padding: 1rem 1.15rem;
-        color: #1E293B;
+        color: #24392C;
         font-size: 0.78rem;
         line-height: 1.5;
     }
@@ -579,7 +587,7 @@ APP_CSS = """
             min-width: 190px !important;
         }
         [data-testid="stSidebar"] > div:first-child { min-height: 100vh !important; }
-        [data-testid="stSidebarContent"] { padding: 0.55rem 0.45rem 0.7rem !important; }
+        [data-testid="stSidebarContent"] { padding: 1.2rem 0.45rem 0.7rem !important; }
         [data-testid="stSidebarContent"] > div[data-testid="stVerticalBlock"] {
             min-height: calc(100vh - 1.25rem) !important;
         }
@@ -623,27 +631,34 @@ APP_CSS = """
     .st-key-dashboard-nav [data-testid="stElementContainer"]:has(.nav-footer) {
         margin-top: auto !important;
     }
-    .nav-brand {
+    section[data-testid="stSidebar"] .nav-brand {
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: 0.55rem;
-        padding: 0.15rem 0.15rem 0.65rem;
-        margin: 0 0 0.45rem;
-        border-bottom: 1px solid #29445D;
+        gap: 0.65rem;
+        padding: 0.2rem 0.15rem 1.5rem;
+        margin: 0;
     }
-    .nav-brand-icon {
+    section[data-testid="stSidebar"] .nav-brand-icon {
         width: 38px;
         height: 38px;
         flex: 0 0 38px;
+        background: #1F382E;
+        border-radius: 9px;
     }
-    .nav-brand-icon svg {
+    section[data-testid="stSidebar"] .nav-brand-icon svg {
         display: block;
         width: 38px !important;
         height: 38px !important;
     }
-    .nav-brand-name {
-        color: #F8FAFC;
+    section[data-testid="stSidebar"] .nav-brand-icon svg rect {
+        fill: #1F382E;
+    }
+    section[data-testid="stSidebar"] .nav-brand-icon svg path {
+        stroke: #C6923A;
+    }
+    section[data-testid="stSidebar"] .nav-brand-name {
+        color: #FFFFFF;
         font-size: 0.85rem;
         line-height: 1.25;
         font-weight: 700;
@@ -654,17 +669,10 @@ APP_CSS = """
         min-width: 0;
         flex: 1 1 auto;
     }
-    .nav-brand-sub {
-        color: #AFC2D4;
+    section[data-testid="stSidebar"] .nav-brand-sub {
+        color: #9DB0A8;
         font-size: 0.65rem;
         margin-top: 0.15rem;
-    }
-    .nav-label {
-        color: #8FA9BF;
-        font-size: 0.63rem;
-        font-weight: 700;
-        letter-spacing: 0.09em;
-        padding: 0.15rem 0.35rem 0.55rem;
     }
     .st-key-dashboard-nav [data-testid="stButton"] > button {
         box-sizing: border-box;
@@ -677,7 +685,7 @@ APP_CSS = """
         margin: 0 !important;
         border: 1px solid transparent;
         border-radius: 8px;
-        color: #D5E0E9;
+        color: #E1E9DE;
         background: transparent;
         box-shadow: none;
         font-size: 0.69rem;
@@ -712,6 +720,9 @@ APP_CSS = """
         text-align: left !important;
         white-space: nowrap !important;
         font-size: 0.78rem !important;
+        color: #E1E9DE !important;
+        background-color: transparent;
+        border-color: transparent;
     }
     [data-testid="stSidebar"] [data-testid="stButton"] > button > div {
         width: 100%;
@@ -723,23 +734,24 @@ APP_CSS = """
         margin: 0 !important;
         text-align: left !important;
         white-space: nowrap !important;
+        color: inherit !important;
     }
     .st-key-dashboard-nav [data-testid="stButton"] > button:hover {
-        color: #FFFFFF;
-        background: #1A4565;
-        border-color: #2B5D7F;
+        color: #F4F1EA;
+        background: #284538;
+        border-color: #365343;
     }
     .st-key-dashboard-nav [data-testid="stButton"] > button[kind="primary"] {
-        color: #FFFFFF;
-        background: #234765;
-        border-color: #284D6B;
+        color: #13231C;
+        background: #C6923A;
+        border-color: #C6923A;
         box-shadow: none;
     }
     [data-testid="stSidebar"] [data-testid="stButton"] > button[kind="primary"] {
         position: relative;
-        color: #F8FAFC !important;
-        background: #234765 !important;
-        border-color: #284D6B !important;
+        color: #13231C !important;
+        background: #C6923A !important;
+        border-color: #C6923A !important;
         box-shadow: none !important;
     }
     [data-testid="stSidebar"] [data-testid="stButton"] > button[kind="primary"]::before {
@@ -750,11 +762,11 @@ APP_CSS = """
         bottom: 0.35rem;
         width: 3px;
         border-radius: 0 3px 3px 0;
-        background: #35A9E0;
+        background: #162A22;
     }
     .nav-footer {
-        color: #D5E0E9;
-        background: #173A55;
+        color: #E1E9DE;
+        background: #223B30;
         border-radius: 8px;
         font-size: 0.67rem;
         line-height: 1.45;
@@ -769,14 +781,14 @@ APP_CSS = """
         margin: 0.15rem 0 1rem;
     }
     .page-heading-title {
-        color: #0F2942;
+        color: #13231C;
         font-size: 1.15rem;
         font-weight: 700;
         letter-spacing: -0.02em;
         line-height: 1.3;
     }
     .page-heading-subtitle {
-        color: #64748B;
+        color: #52645A;
         font-size: 0.78rem;
         margin-top: 0.2rem;
     }
@@ -791,7 +803,7 @@ APP_CSS = """
     .summary-header {
         font-size: 0.9rem;
         font-weight: 600;
-        color: #0F2942;
+        color: #13231C;
         margin: 0.25rem 0 0.75rem 0;
     }
 
@@ -801,28 +813,56 @@ APP_CSS = """
         font-size: 0.84rem;
         font-weight: 500;
         border-radius: 8px;
-        border: 1px solid #CBD5E1;
+        border: 1px solid #D5D2C4;
         background-color: #FFFFFF;
-        color: #0F2942;
+        color: #13231C;
         padding: 0.44rem 0.9rem;
     }
     .stButton > button:hover,
     .stFormSubmitButton > button:hover {
-        background-color: #F8FAFC;
-        border-color: #94A3B8;
-        color: #0F2942;
+        background-color: #F7F5EF;
+        border-color: #87968A;
+        color: #13231C;
     }
     .stButton > button[kind="primary"],
     .stFormSubmitButton > button[kind="primary"] {
-        background-color: #1F6FEB;
-        border-color: #1F6FEB;
-        color: #FFFFFF;
+        background-color: #C6923A;
+        border-color: #C6923A;
+        color: #13231C;
     }
     .stButton > button[kind="primary"]:hover,
     .stFormSubmitButton > button[kind="primary"]:hover {
-        background-color: #1958C7;
-        border-color: #1958C7;
-        color: #FFFFFF;
+        background-color: #B6822D;
+        border-color: #B6822D;
+        color: #13231C;
+    }
+    /* Champs et en-têtes de tableaux clairs. */
+    [data-testid="stMain"] [data-baseweb="input"],
+    [data-testid="stMain"] [data-baseweb="textarea"],
+    [data-testid="stMain"] [data-baseweb="select"] > div {
+        background-color: #FFFFFF !important;
+        border-color: #D5D2C4 !important;
+        color: #13231C !important;
+    }
+    [data-testid="stMain"] input,
+    [data-testid="stMain"] textarea,
+    [data-testid="stMain"] select,
+    [data-testid="stMain"] [data-baseweb="select"] span {
+        color: #13231C !important;
+    }
+    [data-testid="stMain"] input,
+    [data-testid="stMain"] textarea,
+    [data-testid="stMain"] select,
+    [data-testid="stDataFrame"] thead,
+    [data-testid="stDataFrame"] th,
+    [data-testid="stDataFrame"] [role="columnheader"] {
+        background-color: #FFFFFF !important;
+        color: #13231C !important;
+    }
+    [data-baseweb="popover"] [role="listbox"],
+    [data-baseweb="popover"] [role="option"] {
+        background-color: #FFFFFF !important;
+        color: #13231C !important;
     }
 </style>
 """
@@ -1211,8 +1251,12 @@ def _build_trend_chart(df_machine: pd.DataFrame, machine_id: str) -> go.Figure:
     x_labels = [f"#{i + 1}" for i in range(len(df_sorted))]
 
     fig = go.Figure()
-    fig.add_hline(y=3500, line_dash="dash", line_color=GREEN_OK, annotation_text="Seuil min (3500 W)")
-    fig.add_hline(y=9000, line_dash="dash", line_color=GREEN_OK, annotation_text="Seuil max (9000 W)")
+    fig.add_hrect(
+        y0=3500, y1=9000, fillcolor="rgba(22, 42, 34, 0.07)",
+        line_width=0, layer="below",
+    )
+    fig.add_hline(y=3500, line_dash="dash", line_width=1, line_color=PRIMARY_DARK, annotation_text="Seuil min (3500 W)")
+    fig.add_hline(y=9000, line_dash="dash", line_width=1, line_color=PRIMARY_DARK, annotation_text="Seuil max (9000 W)")
 
     fig.add_trace(
         go.Scatter(
@@ -1238,8 +1282,8 @@ def _build_trend_chart(df_machine: pd.DataFrame, machine_id: str) -> go.Figure:
         yaxis_title="Puissance (W)",
         xaxis_title="Séquence de mesures",
     )
-    fig.update_xaxes(showgrid=True, gridcolor="#F1F5F9")
-    fig.update_yaxes(showgrid=True, gridcolor="#F1F5F9")
+    fig.update_xaxes(showgrid=True, gridcolor="#E2DFD3")
+    fig.update_yaxes(showgrid=True, gridcolor="#E2DFD3")
     return fig
 
 
@@ -1622,7 +1666,7 @@ def main() -> None:
                 f'<span class="nav-brand-icon">{nav_logo}</span>'
                 '<div class="nav-brand-copy"><div class="nav-brand-name">Maintenance Prédictive</div>'
                 '<div class="nav-brand-sub">Centre de supervision</div></div>'
-                '</div><div class="nav-label">ESPACE DE TRAVAIL</div>',
+                '</div>',
                 unsafe_allow_html=True,
             )
             for section_key, icon, label in sections:
